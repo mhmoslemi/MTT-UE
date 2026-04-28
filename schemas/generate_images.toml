@@ -1,0 +1,23 @@
+###
+# generate_images schema
+# Solves Eq.(4) via canonical MTT trajectory matching against a pre-trained
+# dirty expert (see modules/train_dirty_expert/).
+###
+
+[generate_images]
+input_pths = "string. Format string for dirty-expert checkpoint .pth files (3 '{}'s)."
+opt_pths = "string. Format string for dirty-expert optimizer .pth files (3 '{}'s)."
+output_dir = "string. Path to output directory (slurm compatible)."
+expert_model = "string: {r32p, r18, r18_tin, vgg, vgg_pretrain, vit_pretrain}."
+dataset = "string: {cifar, cifar_100, tiny_imagenet}."
+trainer = "string: {sgd, adam}."
+dirty_labels = "string. Path to y_p* .npy from Eq.(3) (e.g. clean_attack/50000.npy)."
+
+[OPTIONAL]
+batch_size = "int. Batch size; 256 if omitted."
+epsilon = "float. Pixel-space L_inf radius for δ. 8/255 by default."
+delta_lr = "float. SGD learning rate for δ. 0.05 by default."
+delta_momentum = "float. SGD momentum for δ. 0.9 by default."
+train_pct = "float [0,1]. Fraction of dataset used. 1 by default."
+expert_config = "dict. Reference checkpoint sampling. See example."
+attack_config = "dict. Algorithm parameters (iterations, expert_kwargs). See example."

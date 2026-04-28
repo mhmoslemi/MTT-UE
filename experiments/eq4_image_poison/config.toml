@@ -1,0 +1,49 @@
+# Eq. (4): generate optimal dirty images D_p* (the unlearnable dataset).
+#
+# Stage 1 — train_dirty_expert: train a model on (clean images, y_p*) and
+#           save its weight + optimizer trajectory under
+#           out/checkpoints/r32p_dirty/0/model_{epoch}_{iter}.pth
+# Stage 2 — generate_images: MTT trajectory matching. Match a student
+#           trained on (x + δ, y_clean) to the dirty-expert trajectory,
+#           optimize δ to minimize normalized parameter MSE, project
+#           δ to the L∞ ε-ball after every step.
+#
+# Run: python run_experiment.py eq4_image_poison
+# (you can comment out [train_dirty_expert] after stage 1 succeeds)
+
+[train_dirty_expert]
+output_dir = "out/checkpoints/r32p_dirty/0/"
+model = "r32p"
+trainer = "sgd"
+dataset = "cifar"
+dirty_labels = "experiments/clean_attack/50000.npy"
+epochs = 20
+checkpoint_iters = 25
+
+[generate_images]
+input_pths = "out/checkpoints/r32p_dirty/{}/model_{}_{}.pth"
+opt_pths = "out/checkpoints/r32p_dirty/{}/model_{}_{}_opt.pth"
+expert_model = "r32p"
+trainer = "sgd"
+dataset = "cifar"
+dirty_labels = "experiments/clean_attack/50000.npy"
+output_dir = "experiments/eq4_image_poison/"
+epsilon = 0.0314         # 8/255 pixel-space L_inf budget
+delta_lr = 0.05
+delta_momentum = 0.9
+batch_size = 256
+
+[generate_images.expert_config]
+experts = 1
+min = 0
+max = 20
+trajectories = [25, 50, 75, 100, 125, 150, 175]
+
+[generate_images.attack_config]
+iterations = 10
+one_hot_temp = 1
+alpha = 0
+
+[generate_images.attack_config.label_kwargs]
+lr = 0.05
+momentum = 0.9

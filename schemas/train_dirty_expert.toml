@@ -1,0 +1,20 @@
+###
+# train_dirty_expert schema
+# Trains a model on (clean images, dirty labels y_p*) and records its
+# weight + optimizer trajectory. Trajectory is consumed by generate_images.
+###
+
+[train_dirty_expert]
+output_dir = "string. Path to output directory (slurm compatible)."
+model = "string: {r32p, r18, r18_tin, vgg, vgg_pretrain, vit_pretrain}."
+dataset = "string: {cifar, cifar_100, tiny_imagenet}."
+trainer = "string: {sgd, adam}."
+checkpoint_iters = "int. Iterations between trajectory checkpoints."
+dirty_labels = "string. Path to y_p* .npy from Eq.(3) (e.g. clean_attack/50000.npy)."
+
+[OPTIONAL]
+batch_size = "int. Batch size; trainer default if omitted."
+epochs = "int. Epochs; trainer default if omitted."
+train_pct = "float [0,1]. Fraction of training data used."
+optim_kwargs = "dict. Pytorch SGD/Adam keyword overrides."
+scheduler_kwargs = "dict. Pytorch LR scheduler keyword overrides."
