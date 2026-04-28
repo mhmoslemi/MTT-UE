@@ -1,0 +1,18 @@
+###
+# train_expert schema
+# Trains a clean reference model and records checkpoint trajectories.
+###
+
+[train_expert]
+output_dir = "string. Path to output directory (slurm compatible)."
+model = "string: {r32p, r18, r18_tin, vgg, vgg_pretrain, vit_pretrain}."
+dataset = "string: {cifar, cifar_100, tiny_imagenet}."
+trainer = "string: {sgd, adam}. Specifies optimizer."
+checkpoint_iters = "int: {0,1,...,infty}. Number of iterations between each checkpoint."
+
+[OPTIONAL]
+batch_size = "int. Batch size; trainer default if omitted."
+epochs = "int. Epochs; trainer default if omitted."
+train_pct = "float [0,1]. Fraction of training data used. 1.0 by default."
+optim_kwargs = "dict. Pytorch SGD/Adam keyword overrides."
+scheduler_kwargs = "dict. Pytorch LR scheduler keyword overrides."

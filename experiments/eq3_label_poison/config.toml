@@ -1,0 +1,18 @@
+[train_expert]
+dataset = "cifar10" # Change to your dataset
+arch = "simple_dnn" # Using your simple architecture
+epochs = 50
+lr = 0.01
+# To solve Eq 3, the expert must represent the "worst" model.
+# You will need to ensure the expert trains on shuffled or adversarial labels here 
+# depending on how FLIP handles target injection in train_expert/run_module.py
+target_label = -1 # Adjust based on your specific unlearnability target
+
+[generate_labels]
+expert_dir = "experiments/eq3_label_poison/train_expert"
+dataset = "cifar10"
+arch = "simple_dnn"
+# Trajectory matching parameters
+syn_lr = 0.1
+expert_epochs = 50
+synthetic_steps = 50

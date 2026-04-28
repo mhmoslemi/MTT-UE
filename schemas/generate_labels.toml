@@ -1,0 +1,21 @@
+###
+# generate_labels schema
+# Optimizes soft logit labels via direct one-step lookahead.
+# Outputs poisoned labels, true labels, and per-step losses as .npy files.
+###
+
+[generate_labels]
+input_pths = "string. Format string path to model checkpoint .pth files with three '{}'s."
+opt_pths = "string. Format string path to optimizer checkpoint .pth files with three '{}'s."
+output_dir = "string. Path to output directory (slurm compatible)."
+expert_model = "string: {r32p, r18, r18_tin, vgg, vgg_pretrain, vit_pretrain}."
+dataset = "string: {cifar, cifar_100, tiny_imagenet}."
+trainer = "string: {sgd, adam}."
+
+[OPTIONAL]
+batch_size = "int. Batch size; trainer default if omitted."
+epochs = "int. Epochs; trainer default if omitted."
+train_pct = "float [0,1]. Fraction of dataset available to attacker. 1 by default."
+lambda = "float [0,infty). L1 penalty toward true one-hots (sparsity). 0 by default."
+expert_config = "dict. Reference checkpoint sampling config. See example."
+attack_config = "dict. Algorithm parameters. See example."

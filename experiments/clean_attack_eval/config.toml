@@ -1,0 +1,8 @@
+[train_user]
+input_labels = "experiments/clean_attack/1500.npy"
+user_model = "r32p"
+trainer = "sgd"
+dataset = "cifar"
+output_dir = "experiments/clean_attack_eval/"
+soft = false
+alpha = 0.0
